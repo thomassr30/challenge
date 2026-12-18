@@ -1,0 +1,16 @@
+{
+  "name": "posts-challenge",
+  "private": true,
+  "scripts": {
+    "install:all": "npm install && npm --prefix server install && npm --prefix challenge-client install",
+    "db:up": "docker compose up -d --wait",
+    "db:down": "docker compose down",
+    "db:reset": "docker compose down -v",
+    "seed": "npm run db:up && npm --prefix server run seed --",
+    "dev": "npm run db:up && npm --prefix server run db:migrate && concurrently -k -n api,web \"npm --prefix server run start\" \"npm --prefix challenge-client run dev\"",
+    "test": "npm --prefix server test && npm --prefix challenge-client test"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}
